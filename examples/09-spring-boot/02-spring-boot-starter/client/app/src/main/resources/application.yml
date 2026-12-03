@@ -1,0 +1,27 @@
+server:
+  port: 8080
+
+otel:
+  file_format: '1.0'
+
+  resource:
+    detection/development:
+      detectors:
+        - service:
+    attributes:
+      - name: service.name
+        value: client
+
+  propagator:
+    composite:
+      - tracecontext:
+      - baggage:
+
+  tracer_provider:
+    processors:
+      - batch:
+          exporter:
+            otlp_http:
+              endpoint: ${OTEL_EXPORTER_OTLP_ENDPOINT:http://localhost:4318}/v1/traces
+
+
