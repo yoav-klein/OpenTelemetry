@@ -21,8 +21,8 @@ public class App {
 	
     // private ObservationRegistry observationRegistry;
 	
-    public App() {
-        this.restTemplate = new RestTemplate();
+    public App(RestTemplate restTemplate) {
+        this.restTemplate = restTemplate;
 	}
 
 	
