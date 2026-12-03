@@ -12,28 +12,24 @@ import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.HttpServerErrorException;
 import org.springframework.web.client.RestTemplate;
 
-
 @RestController
 @SpringBootApplication
 public class App {
 	
     private RestTemplate restTemplate;
-	
-    // private ObservationRegistry observationRegistry;
-	
+
     public App(RestTemplate restTemplate) {
         this.restTemplate = restTemplate;
 	}
 
-	
 	@RequestMapping("/")
 	String home() {
 		return "Hello World!";
 	}
 
-	@RequestMapping("/delay")
+	@RequestMapping("/get-tenants")
 	String delay() {
-		String response = restTemplate.getForObject("http://server/delay?seconds=10", String.class);
+		String response = restTemplate.getForObject("http://server/get-tenants", String.class);
 		System.out.println(response);
 
 		return response;

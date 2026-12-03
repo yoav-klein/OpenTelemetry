@@ -11,22 +11,30 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.HttpServerErrorException;
 import org.springframework.web.client.RestTemplate;
-
+import org.springframework.jdbc.core.JdbcTemplate;
 
 @RestController
 @SpringBootApplication
 public class App {
 	
+	private JdbcTemplate jdbcTemplate;
+
+	public App(JdbcTemplate jdbcTemplate) {
+		this.jdbcTemplate = jdbcTemplate;
+	}
+
 	@RequestMapping("/")
 	String home() {
 		return "Hello World!";
 	}
 
-	@RequestMapping("/delay")
-	String delay(@RequestParam("seconds") int seconds) throws InterruptedException {
-		Thread.sleep(seconds * 1000);
-		return "delayed";
+	@RequestMapping("/get-tenants")
+	String getTenants() throws InterruptedException {
+
+		String result = jdbcTemplate.queryForObject("SELECT hello", String.class);
+		return result;
 	}
+
 	public static void main(String[] args) {
 		SpringApplication.run(App.class, args);
 	}
