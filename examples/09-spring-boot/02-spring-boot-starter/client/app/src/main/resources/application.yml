@@ -10,7 +10,7 @@ otel:
         - service:
     attributes:
       - name: service.name
-        value: server
+        value: client
 
   propagator:
     composite:
