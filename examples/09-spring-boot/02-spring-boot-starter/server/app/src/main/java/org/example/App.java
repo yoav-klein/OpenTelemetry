@@ -31,7 +31,7 @@ public class App {
 	@RequestMapping("/get-tenants")
 	String getTenants() throws InterruptedException {
 
-		String result = jdbcTemplate.queryForObject("SELECT hello", String.class);
+		String result = jdbcTemplate.queryForObject("SELECT 'hello'", String.class);
 		return result;
 	}
 
