@@ -1,4 +1,4 @@
-name: context-propagation
+name: observations
 services:
     server:
          container_name: server
